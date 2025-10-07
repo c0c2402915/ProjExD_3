@@ -166,6 +166,9 @@ class Score:
         screen.blit(img, (50, HEIGHT - 50))
 
 
+#class Explosion:
+    #def __init__(self):
+
 def main():
     pg.display.set_caption("たたかえ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))    
