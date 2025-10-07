@@ -141,6 +141,31 @@ class Bomb:
         screen.blit(self.img, self.rct)
 
 
+class Score:
+    """
+    スコアに関するクラス
+    """
+    def __init__(self):
+        """
+        スコアの初期化
+        """
+        self.fonto = pg.font.SysFont("hgp創英角ﾎﾟｯﾌﾟ体", 30)
+        self.color = (0, 0, 255)
+        self.value = 0
+    def up(self):
+        """
+        スコアを1点加算する
+        """
+        self.value += 1
+    def update(self, screen: pg.Surface):
+        """
+        スコアを画面に表示する
+        引数 screen：画面Surface
+        """
+        img = self.fonto.render(f"スコア: {self.value}", True, self.color)
+        screen.blit(img, (50, HEIGHT - 50))
+
+
 def main():
     pg.display.set_caption("たたかえ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))    
@@ -148,6 +173,7 @@ def main():
     bird = Bird((300, 200))
     bomb = Bomb((255, 0, 0), 10)
     bombs = []  # 爆弾用の空のリスト
+    score = Score()  # スコアクラスのインスタンス生成
     for _ in range(NUM_OF_BOMBS):  # NUM_OF_BOMBS個の爆弾を追加
         bomb = Bomb((255, 0, 0), 10)
         bombs.append(bomb)
@@ -178,9 +204,11 @@ def main():
                 # ビームと爆弾の衝突判定
                     beam, bombs[b] = None, None
                     bird.change_img(6, screen)
+                    score.up() # スコア加算
         bombs = [bomb for bomb in bombs if bomb is not None]            
         key_lst = pg.key.get_pressed()
         bird.update(key_lst, screen)
+        score.update(screen) # スコア表示
         if beam is not None:
             beam.update(screen)   
         for bomb in bombs:
